@@ -1,0 +1,16 @@
+{
+  "n": 3150,
+  "share_5star": 0.7257142857142858,
+  "july_share": 0.9247619047619048,
+  "mean_words_1star": 36.26086956521739,
+  "mean_words_5star": 20.989063867016622,
+  "welch_t": 4.85452993937976,
+  "welch_p": 1.3429095509300585e-06,
+  "chi2_feedback": 3149.9999999999995,
+  "chi2_feedback_p": 0.0,
+  "chi2_month": 4960.779047619048,
+  "chi2_month_p": 0.0,
+  "blank": 80,
+  "dup_text": 771,
+  "dup_rows": 715
+}

@@ -1,0 +1,65 @@
+CODEALPHA DATA ANALYTICS
+TASK 2 — EXPLORATORY DATA ANALYSIS
+Dataset: Amazon Alexa customer reviews (amazon_alexa.tsv)
+Rows: 3,150    Columns: rating, date, variation, verified_reviews, feedback
+
+1. Questions asked before looking at the results
+   1. What is in this file: which variables, which types, and how many rows?
+   2. Are star ratings spread out, or piled onto one score?
+   3. Do low-star buyers write longer reviews than 5-star buyers?
+   4. Is feedback a second opinion, or only a recode of rating?
+   5. Is the sample spread across months and products, or dominated by one slice?
+   6. Which rows would cause trouble in a later analysis?
+
+2. Data structure
+   Shape: 3,150 reviews, 5 original columns, dates from 16 May 2018 to 31 Jul 2018.
+   Variables and types:
+   - rating: integer stars, 1 to 5 (int64)
+   - date: review date, read as text then parsed to datetime
+   - variation: product name / colour, 16 levels (text)
+   - verified_reviews: free text of the review
+   - feedback: integer 0 or 1
+   Stored dtypes after loading: rating=int64, date=datetime64[us], variation=str, verified_reviews=str, feedback=int64
+   Missing values in the raw columns: rating=0, date=0, variation=0, verified_reviews=1, feedback=0
+
+3. Trends, patterns, and anomalies
+   - 72.6% of reviews are 5 stars. 1-star is 161 and 2-star is 96. The rating is not a balanced scale.
+   - Mean length is 36.3 words at 1 star and 21.0 words at 5 stars. Unhappy buyers write more.
+   - 92.5% of rows fall in July 2018. May and June are thin. Any 'trend' is mostly one month.
+   - Black Dot is the largest product slice (516 reviews, 16.4% of the file). Oak Finish and Walnut Finish have 14 and 9 reviews, too few to rank.
+   - Short praise is repeated. The three most common non-blank texts:
+     22 times — Love it!
+     19 times — Love it
+     11 times — Great product
+
+4. Hypotheses
+   H1. 1-star reviews are longer, in words, than 5-star reviews.
+   Welch t-test, one-sided: t = 4.85, p < 0.001, n1 = 161, n5 = 2,286.
+   Result: the longer 1-star reviews are not a chance gap. H1 stands.
+   H2. feedback is independent of rating.
+   Counts of feedback inside each star rating:
+   rating 1: feedback 0 = 161, feedback 1 = 0
+   rating 2: feedback 0 = 96, feedback 1 = 0
+   rating 3: feedback 0 = 0, feedback 1 = 152
+   rating 4: feedback 0 = 0, feedback 1 = 455
+   rating 5: feedback 0 = 0, feedback 1 = 2286
+   Chi-square test: chi2 = 3150.0, df = 4, p < 0.001.
+   Result: reject independence. In this file, feedback is 0 for 1 and 2 stars and 1 for 3, 4, and 5 stars. It is a recode of rating, not a new measurement.
+   H3. Reviews are spread evenly across the months that appear.
+   Chi-square goodness of fit: chi2 = 4960.8, p < 0.001.
+   Month counts: May 2018=82, Jun 2018=155, Jul 2018=2913
+   Result: reject an even spread. July dominates.
+
+5. Data issues to fix before further analysis
+   - Blank review text: 80 rows. They have a rating but no words.
+   - Repeated review text: 771 extra copies. Some are real short lines like 'Love it', so do not delete every duplicate without reading it.
+   - Fully duplicate rows: 715.
+   - feedback must not be used as a second target. It copies the star rating.
+   - Oak Finish and Walnut Finish are too small for product comparisons.
+   - The date range is short and July-heavy, so a time trend is not a full season.
+
+Charts saved in this folder:
+   01_rating_distribution.png
+   02_review_length_by_stars.png
+   03_reviews_by_month.png
+   04_data_issues.png
